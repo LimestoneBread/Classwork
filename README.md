@@ -11,7 +11,7 @@
 | 角色 | 成员 |
 | :--- | :--- |
 | **项目组长** | [HZY147258369](https://github.com/HZY147258369) |
+| **全栈检测工程师** | [LimestoneBread](https://github.com/LimestoneBread) |
 | **后端微服务开发工程师** | [wangxiaomingqwq](https://github.com/wangxiaomingqwq) |
 | **前端开发工程师** | [XCX987654321](https://github.com/XCX987654321) |
-| **全栈检测工程师** | [LimestoneBread](https://github.com/LimestoneBread) |
 | **部署&文档工程师** | [1idele](https://github.com/1idele) |
