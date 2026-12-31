@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gym-management
+
+  # MySQL 数据源：按自己本机 root 密码修改 password
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/gym?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root
+
+  jpa:
+    # 明确关闭自动建表/改表，表结构后续手写 SQL 维护
+    # 可选值：none(不做任何操作) / validate(只校验表结构) / update(自动更新) / create(重建表)
+    hibernate:
+      ddl-auto: none
+    # 显式指定方言，启动时不读取数据库元数据，MySQL 未就绪也不影响先跑通测试接口
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        boot:
+          allow_jdbc_metadata_access: false
