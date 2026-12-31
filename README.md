@@ -1,0 +1,7 @@
+第二组
+基于Spring Boot的健身房会员管理系统的设计与实现
+项目组长：尚未加入
+后端微服务开发工程师：wangxiaomingqwq
+前端开发工程师：XCX987654321
+全栈检测工程师：LimestoneBread
+部署&文档工程师：1idele
