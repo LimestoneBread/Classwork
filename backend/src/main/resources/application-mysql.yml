@@ -1,0 +1,27 @@
+# MySQL 8.0 数据源 profile：
+#   1) 先执行根目录 database/schema.sql 建库（gym）与 10 张表
+#   2) 启动时启用：--spring.profiles.active=mysql（或环境变量 SPRING_PROFILES_ACTIVE=mysql）
+#   连接信息可用环境变量 DB_HOST / DB_PORT / DB_NAME / DB_USERNAME / DB_PASSWORD 覆盖
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:gym}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=false
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+  jpa:
+    # 表结构由 database/schema.sql 手工维护，关闭自动建表/改表
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        boot:
+          allow_jdbc_metadata_access: false
+
+  sql:
+    init:
+      mode: never

@@ -45,7 +45,7 @@ export function Topbar() {
         if (!cancelled) {
           setHealth({
             status: "DOWN",
-            service: "gym-member-api",
+            service: "gym-management",
             timestamp: new Date().toISOString(),
             message: "后端服务不可用",
           });
@@ -65,7 +65,7 @@ export function Topbar() {
     } catch {
       setHealth({
         status: "DOWN",
-        service: "gym-member-api",
+        service: "gym-management",
         timestamp: new Date().toISOString(),
         message: "后端服务不可用",
       });
@@ -79,7 +79,7 @@ export function Topbar() {
       ? { label: "后端已连接", dot: "bg-emerald-500", pill: "bg-emerald-50 text-emerald-700 ring-emerald-600/15" }
       : health?.status === "DOWN"
         ? { label: "后端未连接", dot: "bg-rose-500", pill: "bg-rose-50 text-rose-700 ring-rose-600/15" }
-        : { label: "Mock 数据模式", dot: "bg-amber-500", pill: "bg-amber-50 text-amber-700 ring-amber-600/15" };
+        : { label: "检测中…", dot: "bg-slate-400", pill: "bg-slate-50 text-slate-600 ring-slate-500/15" };
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-slate-200/80 bg-white/85 px-3 backdrop-blur-md sm:px-4 lg:px-6">
@@ -135,10 +135,7 @@ export function Topbar() {
             className={cn("size-1.5 rounded-full", healthMeta.dot, checking && "animate-pulse")}
           />
           <span className="hidden sm:inline">{checking ? "检测中…" : healthMeta.label}</span>
-          <RefreshCw
-            aria-hidden="true"
-            className={cn("hidden size-3 sm:inline", checking && "animate-spin")}
-          />
+          <RefreshCw aria-hidden="true" className={cn("hidden size-3 sm:inline", checking && "animate-spin")} />
         </button>
 
         <span className="hidden h-6 w-px bg-slate-200 sm:block" aria-hidden="true" />

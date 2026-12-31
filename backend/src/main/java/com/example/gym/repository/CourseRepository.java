@@ -9,9 +9,13 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CourseRepository extends JpaRepository<Course, Long> {
 
-    Page<Course> findByCoach_Id(Long coachId, Pageable pageable);
+    boolean existsByCourseCode(String courseCode);
+
+    boolean existsByCourseCodeAndIdNot(String courseCode, Long id);
 
     Page<Course> findByNameContaining(String name, Pageable pageable);
 
-    boolean existsByCoach_Id(Long coachId);
+    Page<Course> findByType(String type, Pageable pageable);
+
+    Page<Course> findByNameContainingAndType(String name, String type, Pageable pageable);
 }

@@ -19,9 +19,10 @@ export class ApiError extends Error {
 }
 
 type QueryValue = string | number | boolean | undefined | null;
+type QueryParams = Record<string, QueryValue> | object;
 
 interface RequestOptions {
-  query?: Record<string, QueryValue>;
+  query?: QueryParams;
   body?: unknown;
   /** 是否携带 Authorization 头，默认 true；登录接口传 false */
   auth?: boolean;
@@ -29,12 +30,12 @@ interface RequestOptions {
   headers?: Record<string, string>;
 }
 
-function buildUrl(path: string, query?: Record<string, QueryValue>): string {
+function buildUrl(path: string, query?: QueryParams): string {
   const base = `${env.apiBaseUrl}${path.startsWith("/") ? path : `/${path}`}`;
   if (!query) return base;
 
   const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
+  for (const [key, value] of Object.entries(query) as [string, QueryValue][]) {
     if (value !== undefined && value !== null && value !== "") {
       params.append(key, String(value));
     }

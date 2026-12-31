@@ -7,9 +7,6 @@ import com.example.gym.service.CoachService;
 import com.example.gym.vo.CoachVO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -51,7 +48,9 @@ public class CoachController {
     @GetMapping
     public Result<PageVO<CoachVO>> page(
             @RequestParam(required = false) String name,
-            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable) {
-        return Result.success(coachService.page(name, pageable));
+            @RequestParam(required = false) String status,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return Result.success(coachService.page(name, status, page, size));
     }
 }

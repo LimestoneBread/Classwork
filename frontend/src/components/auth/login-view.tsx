@@ -16,7 +16,6 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { env } from "@/lib/env";
 import { getErrorMessage } from "@/lib/http";
 import { authService } from "@/services/auth-service";
 import { useAuthStore } from "@/stores/auth-store";
@@ -29,7 +28,7 @@ const FEATURES = [
   { icon: CalendarCheck, title: "课程预约与签到", desc: "团课名额、核销与签到流水全程留痕" },
 ];
 
-const TECH_STACK = ["Next.js 16", "React 19", "TypeScript", "Zustand", "Tailwind CSS 4"];
+const TECH_STACK = ["Spring Boot 3", "MySQL", "Next.js 16", "React 19", "TypeScript"];
 
 const DEMO_ACCOUNTS = [
   { username: "admin", label: "管理员", hint: "admin / 123456" },
@@ -173,12 +172,8 @@ export function LoginView() {
             </div>
           </div>
 
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
-            欢迎回来
-          </h2>
-          <p className="mt-2 text-sm text-slate-500">
-            登录工作台，管理会员、会员卡与课程预约。
-          </p>
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">欢迎回来</h2>
+          <p className="mt-2 text-sm text-slate-500">登录工作台，管理会员、会员卡与课程预约。</p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
             <div>
@@ -227,11 +222,7 @@ export function LoginView() {
                   aria-label={showPassword ? "隐藏密码" : "显示密码"}
                   className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
                 >
-                  {showPassword ? (
-                    <EyeOff className="size-4" aria-hidden="true" />
-                  ) : (
-                    <Eye className="size-4" aria-hidden="true" />
-                  )}
+                  {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
                 </button>
               </div>
             </div>
@@ -246,40 +237,34 @@ export function LoginView() {
               </div>
             )}
 
-            <Button
-              type="submit"
-              loading={submitting}
-              className="h-11 w-full rounded-xl text-[15px]"
-            >
+            <Button type="submit" loading={submitting} className="h-11 w-full rounded-xl text-[15px]">
               {submitting ? "登录中…" : "登录工作台"}
               {!submitting && <ArrowRight className="size-4" aria-hidden="true" />}
             </Button>
           </form>
 
-          {env.useMock && (
-            <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-4">
-              <p className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden="true" />
-                当前为 Mock 演示模式（后端未启动也可体验），点击填充演示账号：
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {DEMO_ACCOUNTS.map((account) => (
-                  <button
-                    key={account.username}
-                    type="button"
-                    onClick={() => fillDemo(account.username)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:border-emerald-300 hover:text-emerald-700"
-                  >
-                    {account.label}
-                    <span className="font-mono text-[11px] text-slate-400">{account.hint}</span>
-                  </button>
-                ))}
-              </div>
+          <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-4">
+            <p className="flex items-center gap-2 text-xs font-medium text-slate-600">
+              <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden="true" />
+              演示账号（后端首次启动自动初始化），点击即可填充：
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {DEMO_ACCOUNTS.map((account) => (
+                <button
+                  key={account.username}
+                  type="button"
+                  onClick={() => fillDemo(account.username)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:border-emerald-300 hover:text-emerald-700"
+                >
+                  {account.label}
+                  <span className="font-mono text-[11px] text-slate-400">{account.hint}</span>
+                </button>
+              ))}
             </div>
-          )}
+          </div>
 
           <p className="mt-8 text-center text-xs text-slate-400">
-            © 2026 GymPro · 健身房会员管理系统 · 前端基础框架 v0.1.0
+            © 2026 GymPro · 健身房会员管理系统 · Spring Boot 3 + Next.js 16
           </p>
         </div>
       </main>

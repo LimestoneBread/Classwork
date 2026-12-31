@@ -5,24 +5,37 @@ spring:
   application:
     name: gym-management
 
-  # MySQL 数据源：按自己本机 root 密码修改 password
+  # 默认数据源：本地嵌入式 H2（MySQL 兼容模式），数据持久化到 backend/data/gym.mv.db
+  # 无需安装 MySQL 即可直接启动与联调；如需连接 MySQL 8.0，请启用 mysql profile：
+  #   --spring.profiles.active=mysql   或环境变量 SPRING_PROFILES_ACTIVE=mysql
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/gym?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
-    username: root
-    password: root
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/gym;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
 
   jpa:
-    # 明确关闭自动建表/改表，表结构后续手写 SQL 维护
-    # 可选值：none(不做任何操作) / validate(只校验表结构) / update(自动更新) / create(重建表)
+    # 本地 H2 由 Hibernate 按实体自动建表/增量更新；MySQL 部署用 application-mysql.yml（表结构由 database/schema.sql 维护）
     hibernate:
-      ddl-auto: none
-    # 显式指定方言，启动时不读取数据库元数据，MySQL 未就绪也不影响先跑通测试接口
-    database-platform: org.hibernate.dialect.MySQLDialect
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
     open-in-view: false
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
         boot:
-          allow_jdbc_metadata_access: false
+          allow_jdbc_metadata_access: true
+
+  sql:
+    init:
+      mode: never
+
+app:
+  jwt:
+    # HS256 签名密钥（至少 32 字节），生产环境请通过环境变量 JWT_SECRET 覆盖
+    secret: ${JWT_SECRET:gym-management-system-jwt-secret-key-please-change-in-production-2026}
+    # token 有效期（秒），默认 2 小时
+    expire-seconds: 7200
+  # 首次启动时是否写入演示业务数据（套餐/会员/课程/排期等）；账号 admin/staff 始终自动初始化
+  seed-demo-data: true

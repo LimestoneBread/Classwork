@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 @Getter
 @Setter
@@ -13,22 +13,20 @@ import java.time.LocalDateTime;
 public class CourseVO {
 
     private Long id;
+    private String courseCode;
     private String name;
-    private Long coachId;
-    private String coachName;
-    private LocalDateTime startTime;
+    private String type;
     private Integer duration;
-    private Integer capacity;
+    private BigDecimal price;
 
     public static CourseVO from(Course course) {
         CourseVO vo = new CourseVO();
         vo.setId(course.getId());
+        vo.setCourseCode(course.getCourseCode());
         vo.setName(course.getName());
-        vo.setCoachId(course.getCoach().getId());
-        vo.setCoachName(course.getCoach().getName());
-        vo.setStartTime(course.getStartTime());
+        vo.setType(course.getType());
         vo.setDuration(course.getDuration());
-        vo.setCapacity(course.getCapacity());
+        vo.setPrice(course.getPrice());
         return vo;
     }
 }

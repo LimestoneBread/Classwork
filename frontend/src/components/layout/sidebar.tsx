@@ -97,20 +97,10 @@ export function Sidebar() {
           )}
         >
           <div className={cn("flex items-center gap-2.5", collapsed && "lg:justify-center")}>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "size-2 shrink-0 rounded-full",
-                env.useMock ? "bg-amber-400" : "bg-emerald-400",
-              )}
-            />
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-emerald-400" />
             <div className={cn("min-w-0", collapsed && "lg:hidden")}>
-              <p className="truncate text-xs font-medium text-slate-200">
-                {env.useMock ? "Mock 数据模式" : "真实接口模式"}
-              </p>
-              <p className="truncate text-[11px] text-slate-500">
-                {env.useMock ? "后端就绪后切换环境变量即可联调" : env.apiBaseUrl}
-              </p>
+              <p className="truncate text-xs font-medium text-slate-200">Spring Boot 后端</p>
+              <p className="truncate text-[11px] text-slate-500">{env.apiBaseUrl}</p>
             </div>
           </div>
         </div>

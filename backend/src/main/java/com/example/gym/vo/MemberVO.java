@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -16,8 +16,8 @@ public class MemberVO {
     private String name;
     private String phone;
     private String gender;
-    private Integer age;
-    private LocalDate joinDate;
+    private String status;
+    private LocalDateTime createdAt;
 
     public static MemberVO from(Member member) {
         MemberVO vo = new MemberVO();
@@ -25,8 +25,8 @@ public class MemberVO {
         vo.setName(member.getName());
         vo.setPhone(member.getPhone());
         vo.setGender(member.getGender());
-        vo.setAge(member.getAge());
-        vo.setJoinDate(member.getJoinDate());
+        vo.setStatus(member.getStatus());
+        vo.setCreatedAt(member.getCreatedAt());
         return vo;
     }
 }

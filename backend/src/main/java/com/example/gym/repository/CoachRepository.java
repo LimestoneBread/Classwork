@@ -9,9 +9,13 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CoachRepository extends JpaRepository<Coach, Long> {
 
+    boolean existsByPhone(String phone);
+
+    boolean existsByPhoneAndIdNot(String phone, Long id);
+
     Page<Coach> findByNameContaining(String name, Pageable pageable);
 
-    Page<Coach> findBySpecialtyContaining(String specialty, Pageable pageable);
+    Page<Coach> findByStatus(String status, Pageable pageable);
 
-    boolean existsByPhone(String phone);
+    Page<Coach> findByNameContainingAndStatus(String name, String status, Pageable pageable);
 }

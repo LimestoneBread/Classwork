@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { authService } from "@/services/auth-service";
 import { useAuthStore } from "@/stores/auth-store";
 
-/** 统一退出登录逻辑：通知后端（真实环境）→ 清空本地会话 → 回到登录页 */
+/** 统一退出登录逻辑：通知后端 → 清空本地会话 → 回到登录页 */
 export function useLogout() {
   const router = useRouter();
 

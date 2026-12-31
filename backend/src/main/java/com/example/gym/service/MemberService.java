@@ -1,11 +1,15 @@
 package com.example.gym.service;
 
 import com.example.gym.common.BizException;
+import com.example.gym.common.PageUtils;
 import com.example.gym.common.PageVO;
 import com.example.gym.dto.MemberSaveDTO;
 import com.example.gym.entity.Member;
-import com.example.gym.repository.MemberCourseRepository;
+import com.example.gym.repository.BookingRepository;
+import com.example.gym.repository.CheckinRepository;
+import com.example.gym.repository.MemberCardRepository;
 import com.example.gym.repository.MemberRepository;
+import com.example.gym.repository.PaymentRepository;
 import com.example.gym.vo.MemberVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -13,7 +17,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.Objects;
 
 @Service
@@ -21,29 +24,37 @@ import java.util.Objects;
 public class MemberService {
 
     private final MemberRepository memberRepository;
-    private final MemberCourseRepository memberCourseRepository;
+    private final MemberCardRepository memberCardRepository;
+    private final BookingRepository bookingRepository;
+    private final PaymentRepository paymentRepository;
+    private final CheckinRepository checkinRepository;
 
     @Transactional
     public MemberVO create(MemberSaveDTO dto) {
-        if (memberRepository.existsByPhone(dto.getPhone())) {
+        String phone = dto.getPhone().trim();
+        if (memberRepository.existsByPhone(phone)) {
             throw new BizException(409, "手机号已存在");
         }
         Member member = new Member();
         applyFields(member, dto);
-        member.setJoinDate(dto.getJoinDate() != null ? dto.getJoinDate() : LocalDate.now());
+        member.setPhone(phone);
+        if (member.getStatus() == null || member.getStatus().isBlank()) {
+            member.setStatus("ACTIVE");
+        }
         return MemberVO.from(memberRepository.save(member));
     }
 
     @Transactional
     public MemberVO update(Long id, MemberSaveDTO dto) {
         Member member = getEntity(id);
-        if (!Objects.equals(member.getPhone(), dto.getPhone())
-                && memberRepository.existsByPhone(dto.getPhone())) {
+        String phone = dto.getPhone().trim();
+        if (!Objects.equals(member.getPhone(), phone) && memberRepository.existsByPhone(phone)) {
             throw new BizException(409, "手机号已存在");
         }
         applyFields(member, dto);
-        if (dto.getJoinDate() != null) {
-            member.setJoinDate(dto.getJoinDate());
+        member.setPhone(phone);
+        if (member.getStatus() == null || member.getStatus().isBlank()) {
+            member.setStatus("ACTIVE");
         }
         return MemberVO.from(memberRepository.save(member));
     }
@@ -51,7 +62,12 @@ public class MemberService {
     @Transactional
     public void delete(Long id) {
         Member member = getEntity(id);
-        memberCourseRepository.deleteByMember_Id(id);
+        if (memberCardRepository.existsByMember_Id(id)
+                || bookingRepository.existsByMember_Id(id)
+                || paymentRepository.existsByMember_Id(id)
+                || checkinRepository.existsByMember_Id(id)) {
+            throw new BizException(409, "该会员存在会员卡、预约、支付或签到记录，无法删除");
+        }
         memberRepository.delete(member);
     }
 
@@ -61,11 +77,21 @@ public class MemberService {
     }
 
     @Transactional(readOnly = true)
-    public PageVO<MemberVO> page(String name, Pageable pageable) {
-        Page<Member> page = (name == null || name.isBlank())
-                ? memberRepository.findAll(pageable)
-                : memberRepository.findByNameContaining(name, pageable);
-        return PageVO.of(page, MemberVO::from);
+    public PageVO<MemberVO> page(String name, String status, int page, int size) {
+        Pageable pageable = PageUtils.of(page, size, "id");
+        boolean hasName = name != null && !name.isBlank();
+        boolean hasStatus = status != null && !status.isBlank();
+        Page<Member> result;
+        if (hasName && hasStatus) {
+            result = memberRepository.findByNameContainingAndStatus(name.trim(), status.trim(), pageable);
+        } else if (hasName) {
+            result = memberRepository.findByNameContaining(name.trim(), pageable);
+        } else if (hasStatus) {
+            result = memberRepository.findByStatus(status.trim(), pageable);
+        } else {
+            result = memberRepository.findAll(pageable);
+        }
+        return PageVO.of(result, MemberVO::from);
     }
 
     private Member getEntity(Long id) {
@@ -74,9 +100,10 @@ public class MemberService {
     }
 
     private void applyFields(Member member, MemberSaveDTO dto) {
-        member.setName(dto.getName());
-        member.setPhone(dto.getPhone());
+        member.setName(dto.getName().trim());
         member.setGender(dto.getGender());
-        member.setAge(dto.getAge());
+        if (dto.getStatus() != null && !dto.getStatus().isBlank()) {
+            member.setStatus(dto.getStatus());
+        }
     }
 }

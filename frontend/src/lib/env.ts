@@ -7,8 +7,6 @@ export const env = {
   apiBaseUrl: (
     process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api"
   ).replace(/\/+$/, ""),
-  /** true：使用前端 Mock 数据独立运行；false：走真实接口 */
-  useMock: process.env.NEXT_PUBLIC_USE_MOCK !== "false",
   /** 请求超时（毫秒） */
   timeout: Number(process.env.NEXT_PUBLIC_API_TIMEOUT ?? 10000),
   /** 系统名称 */

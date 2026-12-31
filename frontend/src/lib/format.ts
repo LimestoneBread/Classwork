@@ -38,3 +38,30 @@ export function initialsOf(name: string | null | undefined): string {
   if (/^[\x20-\x7e]+$/.test(trimmed)) return trimmed.slice(0, 2).toUpperCase();
   return trimmed.slice(0, 1);
 }
+
+/** 本地时区的今天，格式 YYYY-MM-DD（用于 <input type="date">） */
+export function todayString(): string {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+
+/** 在 YYYY-MM-DD 上增加天数，返回 YYYY-MM-DD */
+export function addDays(dateStr: string, days: number): string {
+  const date = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return dateStr;
+  date.setDate(date.getDate() + days);
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** 后端 LocalDateTime（2027-01-01T10:00:00）→ <input type="datetime-local"> 值 */
+export function toDatetimeLocalValue(input: string | null | undefined): string {
+  if (!input) return "";
+  return input.slice(0, 16);
+}
+
+/** <input type="datetime-local"> 值（2027-01-01T10:00）→ 后端 LocalDateTime 字符串 */
+export function fromDatetimeLocalValue(value: string): string {
+  if (!value) return "";
+  return value.length === 16 ? `${value}:00` : value;
+}

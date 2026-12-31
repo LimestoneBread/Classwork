@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ModuleStub } from "@/components/modules/module-stub";
+import { CoursesView } from "@/components/modules/courses-view";
 
 export const metadata: Metadata = {
   title: "课程管理",
 };
 
 export default function CoursesPage() {
-  return <ModuleStub title="课程管理" description="团课排期、容量与场地" />;
+  return <CoursesView />;
 }

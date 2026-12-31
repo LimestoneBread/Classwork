@@ -1,5 +1,6 @@
 import {
   CalendarCheck,
+  CalendarClock,
   CalendarRange,
   CreditCard,
   Dumbbell,
@@ -7,6 +8,7 @@ import {
   ScanLine,
   Tags,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -15,8 +17,10 @@ export type ModuleKey =
   | "members"
   | "plans"
   | "cards"
+  | "payments"
   | "coaches"
   | "courses"
+  | "schedules"
   | "bookings"
   | "checkins";
 
@@ -44,7 +48,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/dashboard",
         label: "仪表盘",
         icon: LayoutDashboard,
-        description: "经营概览、签到趋势与系统状态",
+        description: "经营数据概览与系统状态",
       },
     ],
   },
@@ -55,7 +59,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/members",
         label: "会员管理",
         icon: Users,
-        description: "会员档案、状态与到期管理",
+        description: "会员档案与状态管理",
       },
       {
         href: "/plans",
@@ -67,7 +71,13 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/cards",
         label: "会员卡",
         icon: CreditCard,
-        description: "发卡、续费与有效期记录",
+        description: "开卡、续期与卡状态管理",
+      },
+      {
+        href: "/payments",
+        label: "支付记录",
+        icon: Wallet,
+        description: "会员办卡与续费的支付流水",
       },
     ],
   },
@@ -78,19 +88,25 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/coaches",
         label: "教练管理",
         icon: Dumbbell,
-        description: "教练档案与在职状态",
+        description: "教练档案、课时费与在职状态",
       },
       {
         href: "/courses",
         label: "课程管理",
         icon: CalendarRange,
-        description: "团课排期、容量与场地",
+        description: "课程模板、类型、时长与价格",
+      },
+      {
+        href: "/schedules",
+        label: "排期管理",
+        icon: CalendarClock,
+        description: "课程排期、授课教练、场地与容量",
       },
       {
         href: "/bookings",
         label: "课程预约",
         icon: CalendarCheck,
-        description: "会员约课与核销记录（多对多关联表）",
+        description: "会员约课、到课与取消记录",
       },
     ],
   },
@@ -101,7 +117,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/checkins",
         label: "签到记录",
         icon: ScanLine,
-        description: "入场签到与核销流水",
+        description: "入场签到与签退流水",
       },
     ],
   },
