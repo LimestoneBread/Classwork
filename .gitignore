@@ -5,6 +5,8 @@ frontend/.next/
 frontend/out/
 frontend/build/
 frontend/coverage/
+# 根目录误生成的 npm 锁文件（仅保留 frontend/package-lock.json）
+/package-lock.json
 
 # 后端（backend/.gitignore 已单独配置，此处兜底）
 backend/target/

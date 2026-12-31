@@ -7,7 +7,7 @@
 本项目为软件工程实践课程项目，按 ER 图完整设计并实现了健身房会员管理系统，覆盖 **套餐、会员、会员卡、教练、课程、排期、预约、支付、签到** 九大业务对象，以及登录鉴权、仪表盘统计等基础能力。
 
 - **前端**：Next.js 16（App Router）+ React 19 + TypeScript + Tailwind CSS 4 + Zustand，10 个业务页面全部对接真实接口
-- **后端**：Spring Boot 3.3.5 + Java 17 + Spring Data JPA + Validation，JWT 登录鉴权 + 统一响应体 + 全局异常处理
+- **后端**：Spring Boot 3.3.6 + Java 17 + Spring Data JPA + Validation，JWT 登录鉴权 + 统一响应体 + 全局异常处理
 - **数据库**：目标库 MySQL 8.0，10 张表（9 张 ER 业务表 + 系统用户表），外键、唯一约束、索引齐全（见 `database/schema.sql`）；**本地运行默认使用内置 H2 文件库（MySQL 兼容模式，数据存 `backend/data/gym.mv.db`），无需安装 MySQL 即可直接启动**，切换 MySQL 只需启用 `mysql` profile
 
 ## 技术栈
@@ -20,7 +20,7 @@
 | 前端 | Tailwind CSS | 4.3.3（`@tailwindcss/turbopack` loader） |
 | 前端 | Zustand | 5.x（登录态持久化到 localStorage） |
 | 前端 | lucide-react | 1.96.0（图标） |
-| 后端 | Spring Boot | 3.3.5 |
+| 后端 | Spring Boot | 3.3.6 |
 | 后端 | Java | 17 |
 | 后端 | Spring Web / Data JPA / Validation | `spring-boot-starter-web`、`spring-boot-starter-data-jpa`、`spring-boot-starter-validation` |
 | 后端 | JWT | 自实现 HS256（JDK HmacSHA256 + Jackson，无额外依赖） |

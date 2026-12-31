@@ -2,7 +2,7 @@
 
 ## 1. 概述
 
-健身房会员管理系统的后端服务，基于 **Spring Boot 3.3.5 + Java 17 + Spring Data JPA**，按 `Controller → Service → Repository → Entity` 分层实现，提供 REST 风格 JSON 接口，统一使用 `/api` 前缀，默认端口 `8080`。
+健身房会员管理系统的后端服务，基于 **Spring Boot 3.3.6 + Java 17 + Spring Data JPA**，按 `Controller → Service → Repository → Entity` 分层实现，提供 REST 风格 JSON 接口，统一使用 `/api` 前缀，默认端口 `8080`。
 
 - 数据模型严格对应 ER 图：`plan 套餐`、`member 会员`、`coach 教练`、`course 课程`、`schedule 排期`、`member_card 会员卡`、`booking 预约`、`payment 支付`、`checkin 签到`，另加 `sys_user` 系统用户表支撑登录鉴权。
 - 认证：无状态 JWT（HS256，JDK `HmacSHA256` + Jackson 自实现），密码使用 BCrypt 存储。
@@ -94,6 +94,8 @@ mvn -DskipTests package
 
 启动成功后访问 `GET http://localhost:8080/api/health` 应返回 `data.status = "UP"`。
 重置本地数据：停止后端后删除 `backend/data/` 目录，再次启动即重新生成演示数据。
+
+> 版本说明：项目使用 Spring Boot 3.3.6（而非 3.3.5），以修复 3.3.x 在 Windows 非 ASCII 路径（如含中文的项目目录）下 `mvn spring-boot:run` 因类路径参数文件编码不一致导致 `ClassNotFoundException: com.example.gym.GymApplication` 的问题；若需改用其他版本，请保持 3.3.6 及以上。
 
 ### 启动初始化（`DataInitializer`）
 
